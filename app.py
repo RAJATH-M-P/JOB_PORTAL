@@ -1593,8 +1593,7 @@ def auto_update_govt_links():
         db.session.rollback()
         print(f"✗ Error auto-updating links: {str(e)}")
 
-if __name__ == '__main__':
-    with app.app_context():
+with app.app_context():
         db.create_all()
         
         # Migrate database to add new columns
@@ -1624,6 +1623,8 @@ if __name__ == '__main__':
         # Only start once when using the Flask reloader
         if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or not app.debug:
             start_scheduler()
+if __name__ == '__main__':
+    
     
     if socketio is not None:
         socketio.run(app, debug=True)
